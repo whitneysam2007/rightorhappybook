@@ -228,7 +228,7 @@ export function NeedsNopesTool({ state, update }: Props) {
             <p><span className="font-semibold">True nopes:</span> {ess.nopes.join(", ") || "Not set yet"}</p>
             <p className="mt-2">What&rsquo;s left is what actually matters. That&rsquo;s the list to date with from here on.</p>
           </div>
-          <p className="text-sm text-muted-foreground">You&rsquo;ll use this list again in Lesson 15, when you rate real people against it.</p>
+          <p className="text-sm text-muted-foreground">You&rsquo;ll use this list again in Lesson 16, when you rate real people against it.</p>
           <div className="flex gap-3">
             <button type="button" onClick={() => setStep(2)} className="rounded-full border border-border px-5 py-2.5 text-sm">Back</button>
             <Link href="/course/learn/8" className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">
@@ -242,7 +242,7 @@ export function NeedsNopesTool({ state, update }: Props) {
   );
 }
 
-// ---------- Lesson 10: mantra builder ----------
+// ---------- Lesson 11: mantra builder ----------
 export function MantraBuilder({ state, update }: Props) {
   return (
     <div className="space-y-4">
@@ -265,7 +265,7 @@ export function MantraBuilder({ state, update }: Props) {
   );
 }
 
-// ---------- Lesson 11: listening ----------
+// ---------- Lesson 12: listening ----------
 export function ListeningTool({ state, update, toggleIn }: Props) {
   return (
     <div className="space-y-4">
@@ -292,7 +292,7 @@ export function ListeningTool({ state, update, toggleIn }: Props) {
   );
 }
 
-// ---------- Lesson 12: question deck ----------
+// ---------- Lesson 13: question deck ----------
 export function QuestionDeck({ state, toggleIn }: Props) {
   return (
     <div className="space-y-4">
@@ -310,7 +310,7 @@ export function QuestionDeck({ state, toggleIn }: Props) {
   );
 }
 
-// ---------- Lesson 13: post-date reflection (reusable) ----------
+// ---------- Lesson 14: post-date reflection (reusable) ----------
 export function ReflectionTool({ state, update, onAdvance }: Props) {
   const [step, setStep] = useState(0);
   const [draft, setDraft] = useState<Record<string, string>>({});
@@ -369,7 +369,7 @@ export function ReflectionTool({ state, update, onAdvance }: Props) {
   );
 }
 
-// ---------- Lesson 14: Say What You Need to Say ----------
+// ---------- Lesson 15: Say What You Need to Say ----------
 export function SayItTool({ state, update }: Props) {
   const sit = SAY_IT_SITUATIONS.find((s) => s.key === state.messageSit);
   // The learner's edited version for this situation, or the example until
@@ -407,7 +407,7 @@ export function SayItTool({ state, update }: Props) {
   );
 }
 
-// ---------- Lessons 15 + 16: the grid ----------
+// ---------- Lessons 16 + 17: the grid ----------
 export function GridTool({ state, update }: Props) {
   const ess = essentials(state);
   const rows = state.gridNames;
@@ -525,7 +525,7 @@ export function PlannerTool({ state, update }: Props) {
   );
 }
 
-// ---------- Lesson 18: action plan, in three steps ----------
+// ---------- Lesson 19: action plan, in three steps ----------
 // Step 1: the plan itself, emailed to yourself. Step 2: How Will I Know?
 // (book chapter 12) as its own screen: pick one or two things to watch
 // for on your next date. Step 3: the commitment, next step, by when.
@@ -570,6 +570,7 @@ export function ActionPlan({ state, update }: Props) {
             <p><span className="font-semibold">What really matters to me:</span> {ess.needs.join(", ") || "Not set yet"}</p>
             <p><span className="font-semibold">True deal-breakers:</span> {ess.nopes.join(", ") || "Not set yet"}</p>
             <p><span className="font-semibold">My mantra:</span> {state.mantra || "Not set yet"}</p>
+            <p><span className="font-semibold">Confidence:</span> {state.confidencePlan || state.confidenceChoice || "Not set yet"}</p>
             <p><span className="font-semibold">Listening: what I&rsquo;m working on:</span> {state.listenFocus.map((i) => LISTENING_TIPS[i]).join(", ") || "Not set yet"}</p>
             <p><span className="font-semibold">My 3 questions:</span> {state.questions.map((i) => DECK_QUESTIONS[i]).join(" · ") || "Not set yet"}</p>
             <p><span className="font-semibold">The two people to ask out:</span> {top.map((t) => `${t.name} (${t.score} of 6)`).join(", ") || "Not set yet"}{state.askWhen ? `, ${state.askWhen}` : ""}</p>
