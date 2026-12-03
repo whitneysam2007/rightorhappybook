@@ -30,9 +30,10 @@ const modules = [
   },
   {
     title: "Entering the World of Happy",
-    outcome: "Learn the three moves that open the other world: consider other people, be curious, be straightforward.",
+    outcome: "Learn the three moves that open the other world: consider other people, be curious, be straightforward. And the mindset that makes them possible: dating from abundance, not scarcity.",
     lessons: [
       "The World of Happy",
+      "Confidence in Dating",
       "Improving My Dating State of Mind",
       "Pre-Date",
       "During the Date",
@@ -71,8 +72,8 @@ const notForYou = [
 ];
 
 const included = [
-  "18 lessons, self-paced",
-  "10 short videos",
+  "19 lessons, self-paced",
+  "12 short videos",
   "The full e-book, How to Date Authentically, to read inside the course",
   "Interactive tools you use: your story, your needs and nopes, your questions, your words, your dates",
   "A personal action plan at the end, with the How Will I Know check",
@@ -86,7 +87,7 @@ const faqs = [
   },
   {
     q: "How long does the course take?",
-    a: "Ten short videos, and the tools take the real time. The Story Tool is about half an hour on its own, and it's worth taking slow. Go at your pace.",
+    a: "Twelve short videos, and the tools take the real time. The Story Tool is about half an hour on its own, and it's worth taking slow. Go at your pace.",
   },
   {
     q: "Do I need to buy the book first?",
@@ -164,17 +165,17 @@ export default function Course() {
               Stop dating to be right. Start dating to be happy.
             </h1>
             <p className="text-xl text-muted-foreground leading-relaxed mb-8 max-w-xl mx-auto">
-              Eighteen lessons that help you see the story you&rsquo;re dating with, throw out the parts that don&rsquo;t serve
+              Nineteen lessons that help you see the story you&rsquo;re dating with, throw out the parts that don&rsquo;t serve
               you, and walk into your next date as yourself.
             </p>
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-10 text-sm text-muted-foreground">
               <span className="flex items-center gap-2">
                 <Play className="h-4 w-4 text-primary" />
-                10 videos
+                12 videos
               </span>
               <span className="flex items-center gap-2">
                 <BookOpen className="h-4 w-4 text-primary" />
-                18 lessons
+                19 lessons
               </span>
               <span className="flex items-center gap-2">
                 <Users className="h-4 w-4 text-primary" />
@@ -255,7 +256,7 @@ export default function Course() {
             <h2 className="font-serif text-3xl md:text-5xl font-bold mb-8">A course you do</h2>
             <div className="space-y-5 text-lg leading-relaxed text-foreground/90">
               <p>
-                So I built a course that does something about it. Eighteen lessons, and every one of them asks you to do
+                So I built a course that does something about it. Nineteen lessons, and every one of them asks you to do
                 something small. Tap what you recognize. Write what you actually think. Pick what matters. Decide what
                 you&rsquo;ll do next.
               </p>
@@ -278,7 +279,7 @@ export default function Course() {
               {[
                 {
                   title: "Watch a short video.",
-                  body: "Ten of them in the whole course, none longer than ten minutes. I tell you the idea, usually with a story where I look bad.",
+                  body: "Twelve of them in the whole course, none longer than ten minutes. I tell you the idea, usually with a story where I look bad.",
                 },
                 {
                   title: "Do the tool.",
@@ -312,7 +313,7 @@ export default function Course() {
         <div className="container">
           <div className="text-center mb-16">
             <p className="text-sm uppercase tracking-[0.3em] text-primary font-medium mb-4">What&rsquo;s inside</p>
-            <h2 className="font-serif text-3xl md:text-5xl font-bold">Eighteen lessons. One change.</h2>
+            <h2 className="font-serif text-3xl md:text-5xl font-bold">Nineteen lessons. One change.</h2>
             <p className="text-muted-foreground max-w-xl mx-auto mt-6 leading-relaxed">
               Each module moves you somewhere. Here is where each one takes you, and what you walk away with.
             </p>

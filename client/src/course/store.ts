@@ -2,7 +2,7 @@
 // Nothing about the answers is sent anywhere. The one exception is the
 // list of finished lesson ids, which syncs quietly to Supabase (see
 // syncProgress in supabase.ts) so the admin page can show each student's
-// progress. Lesson 18 offers "email me my action plan" as a mailto
+// progress. Lesson 19 offers "email me my action plan" as a mailto
 // compose (interim, a real send comes later).
 
 import { useCallback, useEffect, useState } from "react";
@@ -27,6 +27,9 @@ export type CourseState = {
   reflections: Reflection[];
   messageSit: string;
   messages: Record<string, string>; // per-situation edited version of what to say
+  confidenceWrite: string;
+  confidenceChoice: string;
+  confidencePlan: string;
   gridNames: string[];
   grid: Record<string, boolean>;
   askWhen: string;
@@ -54,6 +57,9 @@ export const DEFAULT_STATE: CourseState = {
   reflections: [],
   messageSit: "",
   messages: {},
+  confidenceWrite: "",
+  confidenceChoice: "",
+  confidencePlan: "",
   gridNames: ["", ""],
   grid: {},
   askWhen: "",
@@ -190,6 +196,8 @@ export function buildActionPlanText(state: CourseState): string {
     `True deal-breakers: ${ess.nopes.join(", ") || "Not set yet"}`,
     "",
     `My pre-date mantra: ${state.mantra || "Not set yet"}`,
+    "",
+    `Confidence: ${state.confidencePlan || state.confidenceChoice || "Not set yet"}`,
     "",
     `Listening: what I'm working on: ${state.listenFocus.map((i) => ["Be curious", "Show interest", "Don't interrupt", "Put the phone away", "Repeat back", "Show empathy", "Be open-minded"][i]).join(", ") || "Not set yet"}`,
     "",

@@ -11,6 +11,8 @@ export const VIDEOS: Record<string, { id: string; minutes: string }> = {
   story: { id: "1U1zsis4SeO_4GJyJLbO4nlnzhcWHNwCn" },
   needsNopes: { id: "1qGOlQVfKeiiatAUTewOj6CNTBkuGyZyB" },
   worldOfHappy: { id: "1GttGvdfJJ67OMMvL9o2ndA83f3c9rcho" },
+  confidence: { id: "1GeUZBIlfkSAXZsfcKrQtfFkrVCVIY9TQ" },
+  overthinkingTexts: { id: "1K7bD0cuoTsmQXUMZ9bdtfVrpZPw5uFSD" },
   stateOfMind: { id: "1u9dGcVPk8FR7ME1XTi99tEARDmUf4l0k" },
   sayIt: { id: "104EuzD3D7H7qFm0wKaqiJV31eytIENNy" },
   findingSomeone: { id: "1oYSjb7rC_qsPmDH7woR-fXHPujTQaxPe" },
@@ -29,9 +31,9 @@ export type Module = { title: string; lessons: number[] };
 export const MODULES: Module[] = [
   { title: "Welcome", lessons: [1, 2, 3] },
   { title: "Dating in the World of Right", lessons: [4, 5, 6, 7] },
-  { title: "Entering the World of Happy", lessons: [8, 9, 10, 11, 12, 13, 14] },
-  { title: "Dating Tools", lessons: [15, 16, 17] },
-  { title: "Wrap Up", lessons: [18] },
+  { title: "Entering the World of Happy", lessons: [8, 9, 10, 11, 12, 13, 14, 15] },
+  { title: "Dating Tools", lessons: [16, 17, 18] },
+  { title: "Wrap Up", lessons: [19] },
 ];
 
 export type LessonMeta = {
@@ -52,16 +54,17 @@ export const LESSONS: LessonMeta[] = [
   { id: 6, module: 2, title: "Discovering What Really Matters", kind: "video", video: "needsNopes", mode: "LEARNING" },
   { id: 7, module: 2, title: "Needs and Nope List", kind: "tool", mode: "APPLYING" },
   { id: 8, module: 3, title: "The World of Happy", kind: "video", video: "worldOfHappy", mode: "LEARNING" },
-  { id: 9, module: 3, title: "Improving My Dating State of Mind", kind: "intro", video: "stateOfMind", mode: "LEARNING" },
-  { id: 10, module: 3, title: "Pre-Date", kind: "tool", mode: "APPLYING" },
-  { id: 11, module: 3, title: "During the Date", kind: "text", mode: "LEARNING + APPLYING" },
-  { id: 12, module: 3, title: "Dating Questions Guide", kind: "tool", mode: "APPLYING" },
-  { id: 13, module: 3, title: "Post Date", kind: "tool", mode: "APPLYING" },
-  { id: 14, module: 3, title: "Say What You Need to Say", kind: "video", video: "sayIt", mode: "LEARNING + APPLYING" },
-  { id: 15, module: 4, title: "Finding Someone to Date", kind: "video", video: "findingSomeone", mode: "LEARNING + APPLYING" },
-  { id: 16, module: 4, title: "The First 3 Dates", kind: "intro", video: "threeDates", mode: "LEARNING" },
-  { id: 17, module: 4, title: "The First 3 Dates Tool", kind: "tool", mode: "APPLYING" },
-  { id: 18, module: 5, title: "Conclusion: Your Action Plan", kind: "plan", video: "wrapUp", mode: "LEARNING + APPLYING" },
+  { id: 9, module: 3, title: "Confidence in Dating", kind: "video", video: "confidence", mode: "LEARNING + APPLYING" },
+  { id: 10, module: 3, title: "Improving My Dating State of Mind", kind: "intro", video: "stateOfMind", mode: "LEARNING" },
+  { id: 11, module: 3, title: "Pre-Date", kind: "tool", mode: "APPLYING" },
+  { id: 12, module: 3, title: "During the Date", kind: "text", mode: "LEARNING + APPLYING" },
+  { id: 13, module: 3, title: "Dating Questions Guide", kind: "tool", mode: "APPLYING" },
+  { id: 14, module: 3, title: "Post Date", kind: "tool", mode: "APPLYING" },
+  { id: 15, module: 3, title: "Say What You Need to Say", kind: "video", video: "sayIt", mode: "LEARNING + APPLYING" },
+  { id: 16, module: 4, title: "Finding Someone to Date", kind: "video", video: "findingSomeone", mode: "LEARNING + APPLYING" },
+  { id: 17, module: 4, title: "The First 3 Dates", kind: "intro", video: "threeDates", mode: "LEARNING" },
+  { id: 18, module: 4, title: "The First 3 Dates Tool", kind: "tool", mode: "APPLYING" },
+  { id: 19, module: 5, title: "Conclusion: Your Action Plan", kind: "plan", video: "wrapUp", mode: "LEARNING + APPLYING" },
 ];
 
 export const lessonById = (id: number) => LESSONS.find((l) => l.id === id)!;
@@ -78,6 +81,27 @@ export const SIGNS_OF_RIGHT = [
   "I panic about what to tell people about them",
   "I feel anxious as I try to get other people to like me",
   "I lack confidence because I'm sure no one will like me or love me",
+];
+
+// --- Lesson 9: Confidence in Dating ---
+export const CONFIDENCE_RECALL = [
+  "Rehearsed every text before I sent it",
+  "Held back what I really thought",
+  "Agreed with things I didn't agree with",
+  "Tried to sound impressive",
+  "Checked my phone every few minutes",
+  "Worried one wrong word would end it",
+];
+export const CONFIDENCE_PLACE = [
+  "Trying not to lose them",
+  "Just being myself",
+  "Somewhere in between",
+];
+export const CONFIDENCE_PLAN_CHOICES = [
+  "Text when I think of it, no waiting game",
+  "Say what I actually think, even if it's not impressive",
+  "Ask a real question instead of performing",
+  "Let the chips fall if it doesn't connect",
 ];
 
 // --- Lesson 1: why I'm here ---
@@ -141,11 +165,11 @@ export const NOPES_POOL = [
   "We can't talk honestly",
 ];
 
-// --- Lesson 10: mantra ---
+// --- Lesson 11: mantra ---
 export const SAM_MANTRA =
   "I am a person and they are a person. Their life is as full, crazy, fun, amazing, challenging and rich as mine. They want to be loved and find connection, and so do I. I am not afraid. I am open and ready to learn about another person.";
 
-// --- Lesson 11: listening tips ---
+// --- Lesson 12: listening tips ---
 export const LISTENING_TIPS = [
   "Be curious: ask about their life",
   "Show interest: nod, eye contact",
@@ -161,7 +185,7 @@ export const LISTEN_SELF_CHECK = [
   "Mostly I listened",
 ];
 
-// --- Lesson 12: 10 questions to choose from (from the 20 in the appendix) ---
+// --- Lesson 13: 10 questions to choose from (from the 20 in the appendix) ---
 export const DECK_QUESTIONS = [
   "Something good that happened lately?",
   "What do you hope to accomplish with your dating journey?",
@@ -175,7 +199,7 @@ export const DECK_QUESTIONS = [
   "If your life were a telenovela, what would the weird twist be?",
 ];
 
-// --- Lesson 13: post-date reflection prompts ---
+// --- Lesson 14: post-date reflection prompts ---
 export const REFLECTION_PROMPTS = [
   { key: "liked", label: "Things I liked" },
   { key: "notLiked", label: "Things I did not like" },
@@ -186,7 +210,7 @@ export const REFLECTION_PROMPTS = [
   { key: "change", label: "What do I want to change or apply going forward?" },
 ];
 
-// --- Lesson 14: situations + examples ---
+// --- Lesson 15: situations + examples ---
 // "like" and "down" examples follow Sam's appendix scripts. The "tell",
 // "break", "hurt" and "space" examples are fresh drafts in Sam's formula,
 // not yet approved by Sam.
@@ -233,7 +257,7 @@ export const SAY_IT_SITUATIONS = [
   },
 ];
 
-// --- Lesson 15: six qualities ---
+// --- Lesson 16: six qualities ---
 export const GRID_QUALITIES = [
   { key: "admire", label: "Admire", hint: "Warm, mutual respect: a talent, how they are with others, something that inspires you." },
   { key: "values", label: "Values", hint: "Things that matter to you that they share: faith, politics, ethics, how they see the world." },
@@ -268,7 +292,7 @@ export const DATE_PLANS = [
   },
 ];
 
-// --- Lesson 18: How Will I Know? (book chapter 12) ---
+// --- Lesson 19: How Will I Know? (book chapter 12) ---
 export const HOW_WILL_I_KNOW = [
   { label: "Mutual admiration", hint: "I respect who they are" },
   { label: "Common values", hint: "We care about the same things" },

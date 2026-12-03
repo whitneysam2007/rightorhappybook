@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "wouter";
 import { ArrowRight, BookOpen, Check, ChevronDown, ChevronRight, Clock, Play } from "lucide-react";
-import { LESSONS, MODULES, PDFS, lessonById } from "./data";
+import { CONFIDENCE_PLAN_CHOICES, CONFIDENCE_PLACE, CONFIDENCE_RECALL, LESSONS, MODULES, PDFS, lessonById } from "./data";
 import { useCourseState } from "./store";
 import { supabase, useAuth } from "./supabase";
-import { ApplyBlock, Chip, ChipRow, LessonNav, ModeBadge, VideoEmbed } from "./ui";
+import { ApplyBlock, Chip, ChipRow, LessonNav, ModeBadge, SavedNote, VideoEmbed } from "./ui";
 import {
   ActionPlan,
   GridTool,
@@ -112,6 +112,39 @@ function PathCheck() {
   );
 }
 
+// --- Lesson 9: recall first, no persistence needed ---
+function ConfidenceRecall() {
+  const [picked, setPicked] = useState<number[]>([]);
+  return (
+    <div className="space-y-3">
+      <p>Think of a time you really wanted someone to like you.</p>
+      <p>What did you catch yourself doing? Tap the ones you recognize.</p>
+      <ChipRow>
+        {CONFIDENCE_RECALL.map((o, i) => (
+          <Chip key={o} multi on={picked.includes(i)} onClick={() => setPicked(picked.includes(i) ? picked.filter((x) => x !== i) : [...picked, i])}>
+            {o}
+          </Chip>
+        ))}
+      </ChipRow>
+    </div>
+  );
+}
+
+// --- Lesson 9: scarcity or abundance, no persistence needed ---
+function ConfidencePlace() {
+  const [pick, setPick] = useState("");
+  return (
+    <div className="space-y-3">
+      <p>Think of someone you&rsquo;re interested in. Last time you talked, which place were you dating from?</p>
+      <ChipRow>
+        {CONFIDENCE_PLACE.map((o) => (
+          <Chip key={o} on={pick === o} onClick={() => setPick(o)}>{o}</Chip>
+        ))}
+      </ChipRow>
+    </div>
+  );
+}
+
 export default function CoursePlayer() {
   const params = useParams<{ lessonId?: string }>();
   const [, setLocation] = useLocation();
@@ -139,10 +172,10 @@ export default function CoursePlayer() {
           <p className="text-sm uppercase tracking-[0.3em] text-primary font-medium mb-4">The Course</p>
           <h1 className="font-serif text-3xl md:text-5xl font-bold leading-tight mb-4">How to Date Authentically</h1>
           <p className="text-muted-foreground leading-relaxed mb-6">
-            Ten short videos, five tools, and one action plan. Each lesson has two parts: learning (what Sam teaches) and applying (doing something with it). Your answers stay on your device.
+            Twelve short videos, five tools, and one action plan. Each lesson has two parts: learning (what Sam teaches) and applying (doing something with it). Your answers stay on your device.
           </p>
           <div className="mb-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
-            <span className="inline-flex items-center gap-2"><Play className="h-4 w-4 text-primary" /> 10 videos</span>
+            <span className="inline-flex items-center gap-2"><Play className="h-4 w-4 text-primary" /> 12 videos</span>
             <span className="inline-flex items-center gap-2"><BookOpen className="h-4 w-4 text-primary" /> {LESSONS.length} lessons</span>
             <span className="inline-flex items-center gap-2"><Clock className="h-4 w-4 text-primary" /> Self-paced · lifetime access</span>
           </div>
@@ -207,8 +240,8 @@ export default function CoursePlayer() {
     );
   }
 
-  // ---------- Finish screen (after "Finish the course" on Lesson 18) ----------
-  if (finished && lesson?.id === 18) {
+  // ---------- Finish screen (after "Finish the course" on Lesson 19) ----------
+  if (finished && lesson?.id === 19) {
     return (
       <div className="container py-8">
         <div className="relative mx-auto max-w-2xl">
@@ -241,10 +274,10 @@ export default function CoursePlayer() {
             update={update}
             toggleIn={toggleIn}
             onAdvance={
-              lesson.id === 13
+              lesson.id === 14
                 ? () => {
-                    markComplete(13);
-                    setLocation("/course/learn/14");
+                    markComplete(14);
+                    setLocation("/course/learn/15");
                   }
                 : undefined
             }
@@ -255,7 +288,7 @@ export default function CoursePlayer() {
           lessonId={lesson.id}
           onDone={() => {
             markComplete(lesson.id);
-            if (lesson.id === 18) setFinished(true);
+            if (lesson.id === 19) setFinished(true);
           }}
           isDone={state.completed.includes(lesson.id)}
         />
@@ -296,7 +329,7 @@ function Confetti() {
   );
 }
 
-// --- Finish screen: shown after "Finish the course" on Lesson 18 ---
+// --- Finish screen: shown after "Finish the course" on Lesson 19 ---
 function FinishScreen() {
   const [copyState, setCopyState] = useState<"idle" | "copied" | "manual">("idle");
   const courseUrl = "https://rightorhappybook.com/course";
@@ -484,6 +517,71 @@ function LessonBody({ id, state, update, toggleIn, onAdvance }: {
     case 9:
       return (
         <>
+          <ApplyBlock label="Applying: what did you catch yourself doing?">
+            <ConfidenceRecall />
+          </ApplyBlock>
+          <div className="mt-6">
+            <LearnText>
+              <p>Here&rsquo;s a short video. Watch it, then tell me what you see in yourself.</p>
+            </LearnText>
+          </div>
+          <div className="mt-6">
+            <VideoEmbed videoKey="confidence" title="Confidence in Dating" />
+          </div>
+          <div className="mt-6 rounded-lg border border-primary/40 bg-primary/10 p-4 text-sm leading-relaxed">
+            <p className="font-semibold">Scarcity makes you perform. Abundance lets you connect.</p>
+            <p className="mt-2">When you&rsquo;re scared this is your last chance, everything you do is about getting them to stay. You hold on too tight. You worry about every move. And they can feel it.</p>
+            <p className="mt-2">When you believe love will come again, you can just be yourself. You can be honest. You can have a better time. Same you. Different place to date from.</p>
+          </div>
+          <ApplyBlock label="Applying: which place were you dating from?">
+            <ConfidencePlace />
+          </ApplyBlock>
+          <div className="mt-6">
+            <LearnText>
+              <p>Here&rsquo;s what it looks like in real life. One text at a time.</p>
+            </LearnText>
+          </div>
+          <div className="mt-6">
+            <VideoEmbed videoKey="overthinkingTexts" title="Overthinking Every Text" />
+          </div>
+          <ApplyBlock label="Applying: what would you do differently?">
+            <p>What would you do differently with someone you&rsquo;re interested in if you knew love would come again?</p>
+            <textarea
+              rows={3}
+              value={state.confidenceWrite}
+              onChange={(e) => update({ confidenceWrite: e.target.value })}
+              placeholder="Write it in your own words…"
+              className="mt-3 w-full rounded-lg border border-input bg-background px-4 py-3 text-sm"
+            />
+            <p className="mt-2 text-sm text-muted-foreground">For example: &ldquo;I would stop rehearsing every text and just say what I mean.&rdquo;</p>
+            <SavedNote />
+          </ApplyBlock>
+          <ApplyBlock label="Applying: your plan">
+            <p>Pick one thing you&rsquo;ll do differently the next time you talk to someone you&rsquo;re interested in.</p>
+            <ChipRow>
+              {CONFIDENCE_PLAN_CHOICES.map((c) => (
+                <Chip key={c} on={state.confidenceChoice === c} onClick={() => update({ confidenceChoice: c })}>{c}</Chip>
+              ))}
+            </ChipRow>
+            <p className="mt-4">Next time I talk to someone I&rsquo;m interested in, I will…</p>
+            <input
+              value={state.confidencePlan}
+              onChange={(e) => update({ confidencePlan: e.target.value })}
+              placeholder="Finish the sentence in your own words…"
+              className="mt-2 w-full rounded-lg border border-input bg-background px-4 py-2.5 text-sm"
+            />
+            <SavedNote />
+          </ApplyBlock>
+          <div className="mt-6">
+            <LearnText>
+              <p>Give it a try. Who knows?</p>
+            </LearnText>
+          </div>
+        </>
+      );
+    case 10:
+      return (
+        <>
           <VideoEmbed videoKey="stateOfMind" title="Improving My Dating State of Mind" />
           <div className="mt-6">
             <LearnText>
@@ -494,10 +592,10 @@ function LessonBody({ id, state, update, toggleIn, onAdvance }: {
           </div>
           <div className="mt-6 space-y-2">
             {[
-              { id: 10, t: "Before: write your pre-date mantra" },
-              { id: 11, t: "During: be curious, listen" },
-              { id: 12, t: "During: pick your questions" },
-              { id: 13, t: "After: reflect on the date" },
+              { id: 11, t: "Before: write your pre-date mantra" },
+              { id: 12, t: "During: be curious, listen" },
+              { id: 13, t: "During: pick your questions" },
+              { id: 14, t: "After: reflect on the date" },
             ].map((x) => (
               <Link key={x.id} href={`/course/learn/${x.id}`} className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3 text-sm hover:border-primary/60">
                 <span>{x.t}</span>
@@ -507,7 +605,7 @@ function LessonBody({ id, state, update, toggleIn, onAdvance }: {
           </div>
         </>
       );
-    case 10:
+    case 11:
       return (
         <>
           <LearnText>
@@ -519,7 +617,7 @@ function LessonBody({ id, state, update, toggleIn, onAdvance }: {
           </ApplyBlock>
         </>
       );
-    case 11:
+    case 12:
       return (
         <>
           <LearnText>
@@ -541,7 +639,7 @@ function LessonBody({ id, state, update, toggleIn, onAdvance }: {
           </ApplyBlock>
         </>
       );
-    case 12:
+    case 13:
       return (
         <>
           <LearnText>
@@ -552,7 +650,7 @@ function LessonBody({ id, state, update, toggleIn, onAdvance }: {
           </ApplyBlock>
         </>
       );
-    case 13:
+    case 14:
       return (
         <>
           <LearnText>
@@ -564,7 +662,7 @@ function LessonBody({ id, state, update, toggleIn, onAdvance }: {
           </ApplyBlock>
         </>
       );
-    case 14:
+    case 15:
       return (
         <>
           <VideoEmbed videoKey="sayIt" title="Say What You Need to Say" />
@@ -580,7 +678,7 @@ function LessonBody({ id, state, update, toggleIn, onAdvance }: {
           </ApplyBlock>
         </>
       );
-    case 15:
+    case 16:
       return (
         <>
           <VideoEmbed videoKey="findingSomeone" title="Finding Someone to Date" />
@@ -604,7 +702,7 @@ function LessonBody({ id, state, update, toggleIn, onAdvance }: {
           </ApplyBlock>
         </>
       );
-    case 16:
+    case 17:
       return (
         <>
           <VideoEmbed videoKey="threeDates" title="The First 3 Dates" />
@@ -614,12 +712,12 @@ function LessonBody({ id, state, update, toggleIn, onAdvance }: {
               <p>And one challenge, especially if you&rsquo;re a woman watching this: you don&rsquo;t have to ask guys out. But I challenge you to try, and to ask yourself whether <em>not</em> asking is part of your story, or something that really matters. A lot of guys would love to be asked out. I won&rsquo;t push much harder than that. I just challenge you.</p>
             </LearnText>
           </div>
-          <Link href="/course/learn/17" className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">
+          <Link href="/course/learn/18" className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">
             Plan my three dates <ChevronRight className="h-4 w-4" />
           </Link>
         </>
       );
-    case 17:
+    case 18:
       return (
         <>
           <LearnText>
@@ -630,7 +728,7 @@ function LessonBody({ id, state, update, toggleIn, onAdvance }: {
           </ApplyBlock>
         </>
       );
-    case 18:
+    case 19:
       return (
         <>
           <VideoEmbed videoKey="wrapUp" title="Conclusion" />
