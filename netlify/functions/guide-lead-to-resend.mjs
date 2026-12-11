@@ -1,7 +1,8 @@
 // netlify/functions/guide-lead-to-resend.mjs
 //
-// Receives Netlify Forms outgoing-webhook notifications for the guide-lead
-// form (/guide) and forwards each signup to Resend:
+// Receives Netlify Forms outgoing-webhook notifications for the guide
+// signup forms (guide-lead on /guide, lead-magnet on the homepage) and
+// forwards each signup to Resend:
 //   1. Create the contact in Resend (409 = already exists, fine).
 //   2. Fire the `guide.signup` event, which starts the
 //      "Guide Nurture - 20 Questions" automation (Day 0/2/4/7/10/14).
@@ -18,8 +19,13 @@
 //       RESEND_API_KEY       a Resend API key with Full Access
 //                            (create one at resend.com/api-keys)
 //       GUIDE_WEBHOOK_SECRET a shared secret, also placed in the webhook URL
-//   - Forms > Form notifications > Outgoing webhook, for the guide-lead form:
+//   - Forms > Form notifications > Outgoing webhook, for BOTH the
+//     guide-lead and lead-magnet forms:
 //       https://rightorhappybook.com/.netlify/functions/guide-lead-to-resend?secret=<GUIDE_WEBHOOK_SECRET>
+//     (Dec 11, 2026: homepage lead-magnet signups were silently skipped
+//     because only guide-lead was accepted and only guide-lead had the
+//     webhook. Both forms must have the webhook, or signups from the
+//     form without one never reach Resend.)
 //
 // Notes:
 //   - The direct Resend Events API takes `event`, not `name`
@@ -66,8 +72,9 @@ export async function handler(event) {
   }
 
   const formName = payload.form_name || payload.title;
-  if (formName && formName !== "guide-lead") {
-    return json(200, { ok: true, skipped: `form '${formName}' is not guide-lead` });
+  const GUIDE_FORMS = ["guide-lead", "lead-magnet"];
+  if (formName && !GUIDE_FORMS.includes(formName)) {
+    return json(200, { ok: true, skipped: `form '${formName}' is not a guide form` });
   }
 
   const email = String(payload.data?.email || payload.email || "")
