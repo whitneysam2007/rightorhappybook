@@ -453,12 +453,12 @@ export default function Home() {
             </div>
             <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">Free Dating Questions Guide</h2>
             <p className="text-muted-foreground mb-8 leading-relaxed">
-              Get the conversation starters that lead to real connection. Enter your email and we'll send you the guide instantly.
+              Get the conversation starters that lead to real connection. Enter your email to download the guide now, and we'll follow up with a few emails to help you use it.
             </p>
             {submitted ? (
               <div className="bg-primary/10 border border-primary/30 rounded-lg p-6">
                 <Award className="h-8 w-8 text-primary mx-auto mb-3" />
-                <p className="font-semibold text-primary">You're in! Check your email for the guide.</p>
+                <p className="font-semibold text-primary">You're in! Your guide is downloading now. Watch your inbox for a few emails to help you put it to work.</p>
               </div>
             ) : (
               <form onSubmit={handleLeadSubmit} data-netlify="true" name="lead-magnet" className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
